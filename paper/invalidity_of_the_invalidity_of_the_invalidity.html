@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Invalidity of “The Invalidity of “The Invalidity of Alpöge’s Proof of the Riemann Hypothesis””</title>
+<style>
+/* Zaz report style. Adapted from zazbrown.com/r/main.css and the approved
+   reference brief (28 September 2026).
+   Changes: print contrast, screen-only dark mode, figures/tables, page breaks. */
+:root {
+  --main-color: #222;
+  --main-bg-color: #fff;
+  --middle-color: #666;
+  --secondary-color: #444;
+  --rule-color: #bbb;
+  color-scheme: light;
+}
+
+@page { size: A4; margin: 16mm 18mm 14mm; }
+
+html, body {
+  margin: 0;
+  color: var(--main-color);
+  background: var(--main-bg-color);
+  font-family: sans-serif;
+  font-size: 10.4pt;
+  line-height: 1.42;
+}
+
+main { max-width: 48rem; margin: 2rem auto; padding: 0 1rem 3rem; }
+header { margin-bottom: 1.1rem; }
+header .who { color: var(--middle-color); margin: 0 0 .25rem; font-size: .9em; }
+h1, h2, h3 { font-family: serif; font-weight: 400; letter-spacing: -.025rem; }
+h1 { line-height: 1.05; font-size: 1.95rem; margin: 0 0 .35rem; }
+h2 { line-height: 1.1; font-size: 1.2rem; margin: 1rem 0 .3rem; }
+h3 { line-height: 1.15; font-size: 1.08rem; margin: .8rem 0 .25rem; }
+p { margin: 0 0 .5rem; }
+ul, ol { margin: 0 0 .4rem; padding-left: 1.25rem; }
+li { margin: 0 0 .22rem; }
+q { font-style: italic; }
+a { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
+.lede { font-size: 1.04em; }
+
+figure { margin: .9rem 0; }
+figure img, figure svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+/* White canvases keep supplied chart colours and contrast stable in dark mode. */
+figure svg, figure img { background: #fff; color: #111; }
+figure svg { font-family: sans-serif; }
+figcaption { font-size: .9em; color: var(--secondary-color); margin-top: .35rem; }
+table { width: 100%; border-collapse: collapse; margin: .65rem 0; font-size: .95em; }
+caption { text-align: left; margin-bottom: .3rem; }
+th, td { text-align: left; vertical-align: top; padding: .3rem .45rem; border-bottom: 1px solid var(--rule-color); }
+th { font-weight: 600; }
+thead { display: table-header-group; }
+blockquote { margin: .65rem 0; padding-left: .8rem; border-left: 2px solid var(--rule-color); }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+code { font-size: .95em; }
+.sources { font-size: .84em; color: var(--secondary-color); margin-top: .9rem;
+  border-top: 1px solid var(--rule-color); padding-top: .5rem; }
+.sources p, .sources li { margin: 0 0 .25rem; }
+
+@media screen and (prefers-color-scheme: dark) {
+  :root { --main-color: #ddd; --main-bg-color: #222; --middle-color: #bbb;
+    --secondary-color: #ccc; --rule-color: #777; color-scheme: dark; }
+}
+
+/* Last, and explicit: paper is always white, even from a dark-mode browser. */
+@media print {
+  :root { --main-color: #000; --main-bg-color: #fff; --middle-color: #555;
+    --secondary-color: #444; --rule-color: #bbb; color-scheme: light; }
+  main { max-width: none; margin: 0; padding: 0; }
+  h1, h2, h3 { break-after: avoid; }
+  header, figure, tr { break-inside: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  /* Long tables and reference lists must be allowed to continue naturally. */
+  table, .sources { break-inside: auto; }
+}
+
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="who">Zaz Brown · 27 November 2026</p>
+<h1>The Invalidity of “The Invalidity of “The Invalidity of Alpöge’s Proof of the Riemann Hypothesis””</h1>
+<p class="lede">The audit’s arguments from replacement and dependency counts are invalid. Its replacement test also accepts an assumed conclusion; its dependency test also accepts arbitrarily padded proofs of <code>True</code>. Three further claims about vacuity, reflexivity, and universal quantification fail elementary counterexamples. These defects concern the audit’s reasoning, independently of whether the RH development it defends is valid.</p>
+</header>
+<p>Zeng’s audit distinguishes Nielsen’s observations about the code from the conclusions drawn from them. The same distinction applies to Zeng’s observations. This note asks:</p>
+<ol>
+<li>Are Zeng’s observations about Nielsen’s observations about the code true?</li>
+<li>Does the conclusion that “The conclusion “the release contains no proof of RH” does not follow” follow?</li>
+</ol>
+<p>The answer to the first question is largely yes, as far as the distinction between a closed theorem and a theorem assuming its conclusion is concerned. The replacement and dependency arguments offered towards the second question fail. A separate conditional argument from an accepted closed proof survives; it does not validate those arguments.</p>
+
+<h2>1. The proposition about vacuity is false as stated</h2>
+<p>Section 5.1 groups an impossible antecedent with an antecedent weakened until it no longer contributes relevant information, then says that a proof of the resulting implication gives no information about its conclusion. These cases have opposite consequences. <a href="https://github.com/ArtificialZeng/Riemann-hypothesis-Auditing/blob/031e422e9d525df83ec160142e9d8fba51159b9f/paper/sec5_inference.tex">[Z, §5.1]</a></p>
+<table>
+<thead><tr><th>Statement</th><th>What a proof establishes</th></tr></thead>
+<tbody>
+<tr><td><code>False → P</code></td><td>No proof of P: the premise cannot be supplied.</td></tr>
+<tr><td><code>True → P</code></td><td>P, by applying the function to <code>True.intro</code>.</td></tr>
+<tr><td><code>P → P</code></td><td>A function accepting a proof of P; no proof of P is supplied.</td></tr>
+</tbody>
+</table>
+<pre><code>theorem true_imp_iff (P : Prop) : (True → P) ↔ P :=
+  ⟨fun h =&gt; h True.intro, fun hp _ =&gt; hp⟩</code></pre>
+<p>In particular, <code>True → False</code> is false. Weakening the premise makes it easier to supply, but harder to derive a useful conclusion from. Section 5.6 describes this producer–consumer distinction correctly. That later explanation contradicts the earlier proposition; it does not make the proposition true.</p>
+
+<h2>2. Reflexivity can have a large dependency cone</h2>
+<p>Section 5.3 supplements its examination of the squeeze with the claim that a proof by reflexivity has an empty dependency cone. The audit’s graph includes references in types and values, under which this claim is false. <a href="https://github.com/ArtificialZeng/Riemann-hypothesis-Auditing/blob/031e422e9d525df83ec160142e9d8fba51159b9f/paper/sec5_inference.tex">[Z, §5.3]</a></p>
+<pre><code>def namedNumber : Nat := 42
+theorem named_reflexivity : namedNumber = namedNumber := rfl</code></pre>
+<p>The type and proof refer to <code>namedNumber</code>. That definition can itself refer to a chain of project theorems. The accompanying example <code>padded_reflexivity</code> does exactly this; the compiler output lists the references. Extending the chain increases the cone without changing the reflexive proof. <a href="https://github.com/onroids/Riemann-hypothesis-Auditing/blob/main/evidence/invalidity-cubed/Counterexamples.lean">[C]</a></p>
+<p>Consequently, graph size does not distinguish a substantive inequality from reflexivity on an elaborately defined object. The audit separately inspects the actual inequalities and their proofs; that inspection may establish their character. The advertised inference from a nonempty cone cannot establish it.</p>
+
+<h2>3. Uniformity does not eliminate dependent premises</h2>
+<p>Section 5.5 infers from universal quantification over a predicate Γ that the lemma cannot use any property of Γ. The following theorem is uniform in Γ and uses a premise about it:</p>
+<pre><code>theorem generic_uses_property
+    (Γ : Nat → Prop) (hΓ : Γ 0) : Γ 0 := hΓ</code></pre>
+<p>At the constantly <code>True</code> predicate, the premise is available. At the constantly <code>False</code> predicate, it is not. The universally quantified theorem remains valid; an application producing a closed conclusion does not survive the substitution without a new proof of the changed premise. The examples also prove <code>¬ (∀ Γ : Nat → Prop, Γ 0)</code>. <a href="https://github.com/onroids/Riemann-hypothesis-Auditing/blob/main/evidence/invalidity-cubed/Counterexamples.lean">[C]</a></p>
+<p>One must therefore inspect Γ-dependent premises and the arguments supplying them. Merely locating <code>∀ Γ</code> establishes that the theorem can be instantiated, not that its hypotheses can be discharged at every instance. The audit’s own predicate analysis distinguishes positive, negative, and mixed occurrences of Γ and singles out a witness construction fixed at <code>anyGeometry</code>. That analysis is substantially more specific than the rule asserted in §5.5. <a href="https://github.com/ArtificialZeng/Riemann-hypothesis-Auditing/blob/031e422e9d525df83ec160142e9d8fba51159b9f/evidence/agy/B_gamma_role.md">[Z, evidence B, §§2–3]</a></p>
+<p>This is a counterexample to the rule, not evidence of a missing premise in the actual consumers. The rule cannot certify the absence of such a premise.</p>
+
+<h2>4. The replacement test also accepts an assumed conclusion</h2>
+<p>Section 5.5 proposes replacement by another input of the same type as the test of whether a derivation relies on an input’s content. For proofs of a proposition, this does not discriminate between an idle premise and an indispensable one. <a href="https://github.com/ArtificialZeng/Riemann-hypothesis-Auditing/blob/031e422e9d525df83ec160142e9d8fba51159b9f/paper/sec5_inference.tex">[Z, §5.5]</a></p>
+<pre><code>theorem consumes_proposition (P : Prop) (h : P) : P := h</code></pre>
+<p>Any proof of P can replace <code>h</code>, and the result remains a proof of P. This holds for every P. It holds in particular when P is RH, the exact assumed-conclusion pattern that the audit’s addendum rejects as a model of the release. The function still supplies no closed proof of P.</p>
+<p>Lean makes the weakness of the test explicit: for <code>p q : P</code>, the equation <code>p = q</code> holds by proof irrelevance. Replacing one proof of a fixed proposition by another is legitimate even when the proposition is essential. The audit correctly observes that a consumer of <code>Nonempty (HypsAlt …)</code> cannot distinguish its proofs. That says nothing about whether the consumer can dispense with the proposition. Different proofs of one proposition and different propositions are different substitutions.</p>
+<p>The replacement criterion therefore cannot establish dispensability. A dependency analysis of the actual producers and consumers may do so; proof irrelevance alone cannot.</p>
+
+<h2>5. The number of dependencies does not establish non-vacuity</h2>
+<p>The audit reports 636,383 release theorems in one bundle witness’s dependency cone. It then concludes that the package is not vacuous and describes inhabiting its type as taking more than six hundred thousand theorems. A fact about one term has become a claim about what proving its proposition requires. <a href="https://github.com/ArtificialZeng/Riemann-hypothesis-Auditing/blob/031e422e9d525df83ec160142e9d8fba51159b9f/paper/sec5_inference.tex">[Z, §5.5]</a></p>
+<pre><code>theorem keep_second (_padding : True) (result : True) : True := result
+theorem padded_truth : True := keep_second padding3 True.intro
+theorem unpadded_truth : True := True.intro</code></pre>
+<p>Here <code>padding3</code> closes a chain of four named theorems. Extend that chain arbitrarily: the chosen term acquires arbitrarily many references while <code>True.intro</code> still proves the same proposition. The output prints the padded term and its references. No lower bound on necessary reasoning follows from the size of its cone. <a href="https://github.com/onroids/Riemann-hypothesis-Auditing/blob/main/evidence/invalidity-cubed/Counterexamples.lean">[C]</a></p>
+<p>The same counterexample defeats the weaker inference from many references to substantive content. All the padding can prove <code>True</code>. The bundle’s content must be established from its obligations, not from the number of names reached by its witness.</p>
+<p>Section 9 concedes that occurrence is weaker than essentiality, but still treats the count as evidence that the witness is not obtained from nothing. Padding is precisely a way to obtain those references without obtaining additional mathematical content. The valid conclusion is only that this particular witness refers to the counted declarations. <a href="https://github.com/ArtificialZeng/Riemann-hypothesis-Auditing/blob/031e422e9d525df83ec160142e9d8fba51159b9f/paper/sec8_limits.tex">[Z, §9]</a></p>
+
+<h2>Does the conclusion about the conclusion follow?</h2>
+<p>The dependency-count argument for non-vacuity and the replacement argument for dispensability are invalid. The counterexamples satisfy their advertised tests while defeating the interpretations attached to them. Checking the RH development does not check these propositions about how to interpret a proof.</p>
+<p>The audit also offers a separate implication: if a sound checker accepts a closed term of the intended RH statement from the stated axioms, then that statement has been derived from those axioms. That implication is valid. It does not require the replacement or counting arguments, and their failure does not refute it. Conversely, its validity cannot repair them. A correct theorem need not have a correct defense.</p>
+<p>The addendum’s contrast between <code>RH → RH</code> and RH is accordingly preserved. So is its identification of the actual Mathlib statement. A constant at the outermost level would not suffice by itself—our <code>Alias := False → False</code> example is a constant type—but the audit checks more than that syntactic property. <a href="https://github.com/ArtificialZeng/Riemann-hypothesis-Auditing/blob/031e422e9d525df83ec160142e9d8fba51159b9f/paper/sec10_addendum.tex">[Z, addendum]</a></p>
+
+<h2>Verification and scope</h2>
+<p>The examples compile with official Lean 4.35.0 and import only <code>Lean</code>. All eleven declarations in the recorded axiom reports have no axiom dependencies. Source, output, hashes, and reproduction instructions are supplied. These checks refute the general rules; they do not show that the actual squeeze is reflexive or that the actual RH term has an undischarged premise. <a href="https://github.com/onroids/Riemann-hypothesis-Auditing/blob/main/evidence/invalidity-cubed/README.md">[C]</a></p>
+<p>A separate check built the unmodified compact edition at <code>lsernau/grh-lean@72fead10</code> using its pinned Mathlib cache and replayed all 794 project modules through the stock Lean kernel. The five final theorems used the three standard axioms; a direct use of <code>@riemannHypothesis</code> at the explicit RH target also compiled. This concerns the later compact edition. The original 61.57 GB export check was not repeated here. <a href="https://github.com/onroids/Riemann-hypothesis-Auditing/blob/main/evidence/invalidity-cubed/compact-verification.json">[V]</a></p>
+<div class="sources">
+<p><strong>Sources.</strong> [Z] Zijian Zeng, <em>The Invalidity of “The Invalidity of Alpöge’s Proof of the Riemann Hypothesis”</em>, v2.1; <a href="https://github.com/ArtificialZeng/Riemann-hypothesis-Auditing/tree/031e422e9d525df83ec160142e9d8fba51159b9f">revision 031e422</a>, addendum dated 24 November 2026. The paper and original evidence remain in this repository. [C] <code>evidence/invalidity-cubed/</code>, Lean counterexamples and compiler output. [V] <code>compact-verification.json</code> in that directory; <a href="https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207">compact proof revision 72fead10</a>.</p>
+</div>
+</main>
+</body>
+</html>

@@ -1,178 +1,57 @@
-# The Invalidity of "The Invalidity of Alpöge's Proof of the Riemann Hypothesis"
+# The Invalidity of “The Invalidity of “The Invalidity of Alpöge’s Proof of the Riemann Hypothesis””
 
-A kernel-level audit of the vacuous-witness objection to the Lean formalization.
+A logical audit of the audit of the vacuous-witness objection to the Lean formalization.
 
-**Zijian Zeng** — Institute of Computer Science and Digital Innovation, UCSI University, Kuala Lumpur, 56000, Malaysia
-(<zijianzeng@foxmail.com>; <1002266693@ucsiuniversity.edu.my>)
-
-**Paper (PDF): [`paper/invalidity_of_the_invalidity.pdf`](paper/invalidity_of_the_invalidity.pdf)** · audit date 23 November 2026 · addendum 24 November 2026
+**Paper (PDF): [paper/invalidity_of_the_invalidity_of_the_invalidity.pdf](paper/invalidity_of_the_invalidity_of_the_invalidity.pdf)** · audit date 27 November 2026
 
 ---
 
-On 20 November 2026 Levent Alpöge released a Lean 4 development claimed to prove the Riemann Hypothesis.
-J. L. Nielsen's paper *The Invalidity of Alpöge's Proof of the Riemann Hypothesis* argues that the release contains
-no proof, because on the route to the final theorem a geometry predicate is the constant `True`, the geometric
-witness is a degenerate model, lattice identifications hold by `rfl`, and a height is installed by assignment.
+Zijian Zeng’s *The Invalidity of “The Invalidity of Alpöge’s Proof of the Riemann Hypothesis”* argues that J. L. Nielsen’s observations about vacuous geometric witnesses do not establish that the release contains no proof of RH. It supports this assessment with kernel checks, dependency counts, and claims about what universally quantified consumers can use.
 
-This repository audits **that argument**. It does not try to prove or disprove the Riemann Hypothesis, and it is not
-a review of the mathematics of the release.
+This repository audits **that argument**. Its claims about vacuity, reflexivity, replacement, and dependency are themselves mathematical claims. They are not certified by checking the proof they describe.
 
 ## Result
 
 | Question | Answer |
 |---|---|
-| Are Nielsen's observations about the code true? | **Largely yes.** Confirmed in the source and at the level of the kernel export. A few citations are inaccurate, and two headline descriptions are false as statements about the code. |
-| Does the conclusion "the release contains no proof of RH" follow? | **No.** |
+| Are Zeng’s observations about Nielsen’s observations about the code true? | **Largely yes.** The distinction between a closed RH theorem and a theorem assuming RH is correct. The general rules used to interpret the dependency graph and the consumers are not. |
+| Does the conclusion that “The conclusion “the release contains no proof of RH” does not follow” follow? | **The replacement and dependency arguments do not establish it.** Their intermediate conclusions fail the counterexamples below. The separate conditional argument from an accepted closed proof remains valid. |
 
-Why the conclusion does not follow:
+Why the audit’s inferences do not follow:
 
-1. **What is certified is not a tautology.** The kernel certifies a closed term of type Mathlib's `RiemannHypothesis`
-   using only `propext`, `Quot.sound`, `Classical.choice`. Its statement depends on 4,566 declarations, all in Mathlib
-   and none in the release. It is not an equation `X = X`, and auxiliary definitions cannot change what it says.
-2. **The squeeze is not proved by reflexivity.** The two inequalities are proved by `divClausesR_of` from 38
-   hypotheses (operator-norm, valuation and covolume bounds). Its dependency cone holds 1,004 theorems of the release
-   and none of the flagged objects. Section 7 of Nielsen's paper says the same; its Abstract and Section 8 contradict it.
-3. **Deleting an input is not a test of soundness; replacing it is.** The consumers on the route are stated for
-   arbitrary inputs (`∀ Γ : GeoP`, `∀ V NR : Prop`), and the bundle handed to the final step is a proposition whose
-   type does not mention the geometry predicate.
-4. **The numbers.** Of 1,468,418 declarations in the proof export, 30 depend on `anyGeometry` and 124 on any of the
-   objects flagged as vacuous. The hypothesis bundle said to be hollow is established using 636,383 theorems of the
-   release, and the final algebraic step (`every_character_of_green_v_win`) depends on none of the flagged objects.
+1. **Weakening a hypothesis is not making it impossible.** Section 5.1 groups these cases together. But `False → P` says nothing about whether `P` holds, whereas `True → P` proves `P`. The audit’s proposition about vacuity is false as stated.
+2. **Reflexivity does not imply an empty dependency cone.** Section 5.3 makes that claim. A theorem `namedNumber = namedNumber := rfl` refers to `namedNumber`; that definition can refer to arbitrarily many project theorems. A large cone does not exclude reflexivity.
+3. **A universal quantifier does not erase dependent premises.** Section 5.5 infers that a lemma proved for every predicate cannot use any property of that predicate. Yet `∀ Γ : Nat → Prop, Γ 0 → Γ 0` is proved uniformly and still requires `Γ 0`. Substitution changes the obligation; it does not discharge it.
+4. **The replacement test also accepts an assumed conclusion.** Section 5.5 proposes replacing an input by another input of the same type as a test of reliance on its content. The function `P → P` passes: any proof of `P` can replace any other. It still needs a proof of `P`. In Lean, proof irrelevance makes same-proposition proof replacement automatic, even for an essential premise.
+5. **A count of references is not a proof of necessity or non-vacuity.** The audit moves from 636,383 theorem dependencies in a particular witness to a claim about what inhabiting its type takes. A padded proof of `True` can have as many theorem references as desired while `True.intro` proves the same proposition. Section 9’s admission that references need not be essential does not repair the inference in Section 5.5.
 
-What Nielsen's paper **does** establish: the formal proof does not use the geometric interpretation that its
-identifiers and directory names advertise. That is a finding about exposition, and a useful one; it is not a finding
-about validity.
-
-Independently of the objection, we looked for the ways a kernel-checked theorem can still be wrong (extra axioms, a
-substituted statement, an exploited kernel defect, a mismatch between source and checked artefact) and found none.
-
-## Addendum (24 November 2026): the minimal example
-
-On 24 November 2026 Nielsen posted a Lean file of about forty lines, described as a minimal example with no `sorry`
-and no custom axioms, as showing how the release compiles. Section 11 of the paper examines it.
-
-**The example does not model the release.** Its theorem assumes the Riemann Hypothesis and hands it back; the
-theorem of the release has no hypothesis.
+The failure of Nielsen’s example to model the release does not validate these rules. The following example does model the audit’s proposed replacement test:
 
 ```lean
-theorem claimed_rh (hRH : RiemannHypothesis) : (∃ b : Bundle, …) ∧ RiemannHypothesis   -- the example
-theorem riemannHypothesis : RiemannHypothesis := rhOfAll                               -- the release
+theorem consumes_proposition (P : Prop) (h : P) : P := h
 ```
 
-* The type of `claimed_rh` is `RiemannHypothesis → (…) ∧ RiemannHypothesis`. The same text compiles with `False`
-  in place of `RiemannHypothesis`. With the hypothesis left out it does not compile, and six further attempts to
-  do without it also fail.
-* In the 61.57 GB proof export the type of `riemannHypothesis` is the bare constant `RiemannHypothesis`. A
-  hypothesis would be recorded as a `forallE`, as it is for the lemma one step below.
-* Of the 1,468,418 declarations in the export, four refer to `RiemannHypothesis` in their type, each as its
-  conclusion. In the source, none of the 51 occurrences of the identifier is a hypothesis.
-* The last two steps of the release that conclude `RiemannHypothesis` use only Mathlib and compile on their own.
-  The hypothesis they need is supplied by a theorem that has none; in the example nobody supplies `hRH`.
-* What the example does show: a vacuous certificate adds no evidence, and a clean `#print axioms` report does not
-  tell you what a theorem states. One has to read the statement, which is what the statement comparison checks.
+For `P := RiemannHypothesis`, every proof of RH is a valid replacement for `h`. No such replacement supplies the missing proof. A test that also accepts the case it is supposed to distinguish cannot establish the distinction.
 
-Files: `evidence/minimal-example/`. Six further Gemini agents verified this independently: `evidence/agy/round3/`.
+## What the audit of the audit establishes
+
+The dependency-count argument for non-vacuity and the replacement argument for dispensability are invalid. A kernel replay of the RH development does not check either argument. The audit’s source-specific inspection may establish facts that these general rules cannot; those facts must be justified by that inspection.
+
+The conditional claim about the final theorem is a different argument: if a sound checker accepts a closed proof of the intended RH statement from the stated axioms, then that statement has been derived from those axioms. Nothing above refutes that implication. An invalid argument in a defense does not make the defended theorem false, just as a true defended theorem does not make every argument in its defense valid.
 
 ## How it was checked
 
-* **Provenance.** SHA-256 of the author's archive and of both published exports recomputed and matched; mirror
-  `src/` identical to the archive.
-* **Kernel-level dependency graph.** `depgraph` (Rust, written for this audit) extracts the complete
-  declaration-level dependency graph of the 61.57 GB proof export: 1,468,418 declarations, 156 million edges, with
-  statement dependencies and proof dependencies kept apart. `depquery.py` answers reachability questions on it.
-* **Independent kernel replay.** `con-leche --verified --compare` on the complete export: exit code 0, all
-  1,468,418 declarations accepted, all five theorems "justified by the solution".
-* **Independent statement check.** The Mathlib-only statement export rebuilt from official Lean and the official
-  Mathlib cache; byte-identical to the published one.
-* **Two toy Lean files** reproducing the patterns at issue (`evidence/toy/`).
+The audit’s [Section 5](https://github.com/ArtificialZeng/Riemann-hypothesis-Auditing/blob/031e422e9d525df83ec160142e9d8fba51159b9f/paper/sec5_inference.tex), [limitations](https://github.com/ArtificialZeng/Riemann-hypothesis-Auditing/blob/031e422e9d525df83ec160142e9d8fba51159b9f/paper/sec8_limits.tex), and [addendum](https://github.com/ArtificialZeng/Riemann-hypothesis-Auditing/blob/031e422e9d525df83ec160142e9d8fba51159b9f/paper/sec10_addendum.tex) were compared with explicit Lean counterexamples. The examples compile with Lean 4.35.0, import only `Lean`, and all eleven declarations in the recorded axiom reports have no axiom dependencies. Source, output, hashes, and reproduction commands are in [the evidence directory](evidence/invalidity-cubed/README.md).
 
-## Independent verification by Gemini 4 Neon
-
-A second, independent line of verification was run with **Google Gemini 4 Neon (XHigh)** through the `agy` CLI:
-eight read-only agents, each from an empty context, each on one sub-question, none shown the main analysis.
-Several findings in the paper originated with these agents:
-
-* the location of the degenerate and junk models, which a public review had searched for and not found (agent C);
-* that the custom tactics `kexactB` / `kcopy` make an independent kernel replay necessary (agent D);
-* that the "copied" lattices are substantive objects with proved lemmas (agent E);
-* that the row-side condition `InGeo` is established by substantive proofs, and that the structure carrying the
-  vacuous field `degHH_def` is never constructed (agent F);
-* two mis-cited sites in Nielsen's paper, and that the pairing `Bk` is tied to the period pairing by a proved
-  statement (agent G);
-* an independent 13-step reconstruction and assessment of the argument, and the minimal counterexample to the
-  "remove the package" test (agent H).
-
-All eight reached the same overall assessment as the main analysis. Prompts and full reports: `evidence/agy/`.
-
-For the addendum, six more agents (I–O) were run in the same way, this time able to compile small Lean files.
-What originated with them:
-
-* a correction to the main analysis, whose draft contained a vacuous check (an equation between two proofs of a
-  proposition, true by proof irrelevance), and the observation that the three axioms reported for the example
-  come from its statement, not from its proof (agent I);
-* a classification of all 51 occurrences of `RiemannHypothesis` in the source, and the seven lemma hypotheses of
-  that shape on the route with the theorem that discharges each (agent J);
-* six failed attempts to remove the hypothesis of the example, and the converse experiment: the same vacuous
-  bundle passed to a lemma stated for all bundles yields a valid theorem (agent K);
-* the strongest point in favour of the example, recorded in the paper (agent L);
-* the common prefix of the two kernel exports and a full pass over the 61.57 GB file for axiom records (agent M);
-* an independent compilation of the last steps and a walk along the route (agent O).
-
-All six reached the same assessment. We recompiled their 23 test files and obtained the outcomes they report.
+A separate [verification receipt](evidence/invalidity-cubed/compact-verification.json) records a successful build and stock-kernel replay of the later compact RH edition. It concerns that edition, not a rerun of the original export audit.
 
 ## Limits
 
-* The mathematics was not read. This is an audit of an argument about validity.
-* The trust base remains: Lean's logic, at least one correct checker, `lean4export`, and the adequacy of Mathlib's
-  definitions. Nielsen's paper does not question any of these.
-* The build from the 175,187 source files to the export was not reproduced here; the export itself was checked directly.
-* A dependency graph is syntactic, and counting theorems measures extent, not depth.
+The counterexamples refute the audit’s stated general rules. They do not show that the release’s actual inequalities are reflexive or that its actual consumers have an undischarged hypothesis. The original 61.57 GB export check has not been repeated here. Mathematical interpretation, statement fidelity, and checker correctness remain distinct questions.
 
-## Layout
+## Sources and evidence
 
-```
-paper/       the paper (PDF and LaTeX), generated excerpts and tables, make_excerpts.py, make_tables.py
-evidence/    REPRODUCE.md
-  conescan/      Rust sources: src/bin/depgraph.rs (graph extractor), src/main.rs (earlier single-pass analyser)
-  depgraph/      depquery.py, watch list, query outputs, hashes of the graph files
-  con-leche/     logs of the independent checker run
-  challenge-rebuild/, provenance/, hygiene/, toy/
-  minimal-example/   the example of 24 November 2026: compiled files, export records, graph query
-  agy/           prompts and reports of the fourteen Gemini agents (round 1: A–D, round 2: E–H, round 3: I–O)
-```
-
-## Versions
-
-* **v2.1** (24 November 2026): adds the addendum on the minimal example (Section 11 of the paper), the files in
-  `evidence/minimal-example/` and the third round of agents.
-* **v2** (the paper, English): based on the full text of Nielsen's paper; adds the dependency graph, the second
-  round of agents and a correction of an undercount in v1 (Appendix B of the paper).
-* **v1** (a report in Chinese, merged as PR #1): superseded; available in the git history.
-
-## Contributions
-
-The author posed the question, directed the work and is responsible for the conclusions. Claude Code (Anthropic)
-carried out the main analysis and drafted the text under the author's direction. Gemini 4 Neon (Google), through
-`agy`, performed the independent verification. Neither AI system is an author.
-
-## 中文摘要
-
-本仓库审计的是一个**论证**，而不是黎曼猜想本身：J. L. Nielsen 的论文认为 Alpöge 发布的 Lean 证明“不包含黎曼猜想的证明”，
-理由是几何谓词被定义为 `True`、几何见证是退化模型、格等式由 `rfl` 成立、高度是赋值得到的公式。
-
-结论：**这些代码观察基本属实，但推不出“证明无效”。**
-
-1. 内核认证的是 Mathlib 的 `RiemannHypothesis` 的闭项，只用三条标准公理；其陈述依赖的 4,566 个声明全部来自 Mathlib，不是“同义反复”。
-2. 核心的两条不等式不是由自反性成立，而是由 `divClausesR_of` 从 38 条假设证明的；其依赖锥含 1,004 个本库定理，不含任何被点名的对象。
-3. “删掉输入后无路可走”不是可靠性检验；应当检验“换一个输入是否仍成立”，而路径上的消费者都是对任意输入陈述的。
-4. 1,468,418 个声明中只有 30 个依赖 `anyGeometry`、124 个依赖任何被点名的对象；被称为“空洞”的假设包由 636,383 个定理支撑。
-
-Nielsen 论文真正说明的是：形式化证明没有使用其标识符所宣称的几何解释。这是关于表述的发现，不是关于有效性的发现。
-
-**补遗（2026 年 11 月 24 日）：** Nielsen 又发布了一段约四十行的 Lean“最小示例”，称发布版就是这样编译通过的。
-核验结论：**该示例不是发布版的模型。** 示例的定理把黎曼猜想作为假设（`hRH : RiemannHypothesis`）再原样交回；
-发布版的主定理没有任何假设，在 61.57 GB 的内核导出文件中其类型就是裸常量 `RiemannHypothesis`。
-去掉假设后示例无法编译；导出的 1,468,418 个声明中只有 4 个在类型里提到 `RiemannHypothesis`，且全部是作为结论。详见论文第 11 节。
-
-独立验证由 Google Gemini 4 Neon（XHigh，经 `agy`）的十四个只读代理完成（主体审计八个，补遗六个），论文中多处发现最先出自这些代理（见上文及论文第 7 节、第 11.7 节）。
-论文正文为英文：[`paper/invalidity_of_the_invalidity.pdf`](paper/invalidity_of_the_invalidity.pdf)。
+- [The paper under review](paper/invalidity_of_the_invalidity.pdf), at upstream revision `031e422`.
+- [The upstream repository](https://github.com/ArtificialZeng/Riemann-hypothesis-Auditing/tree/031e422e9d525df83ec160142e9d8fba51159b9f), including its original README and evidence.
+- [This rebuttal](paper/invalidity_of_the_invalidity_of_the_invalidity.pdf) and its [editable source](paper/invalidity_of_the_invalidity_of_the_invalidity.html).
+- [New counterexamples and reproduction](evidence/invalidity-cubed/README.md).

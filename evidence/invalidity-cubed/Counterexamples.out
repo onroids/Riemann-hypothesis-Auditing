@@ -1,0 +1,49 @@
+theorem InvalidityCubed.true_imp_iff : ∀ (P : Prop), True → P ↔ P :=
+fun P => { mp := fun h => h True.intro, mpr := fun hp x => hp }
+theorem InvalidityCubed.not_true_imp_false : ¬(True → False) :=
+fun h => h True.intro
+@[defeq] theorem InvalidityCubed.named_reflexivity : namedNumber = namedNumber :=
+rfl
+theorem InvalidityCubed.generic_uses_property : ∀ (Γ : Nat → Prop), Γ 0 → Γ 0 :=
+fun Γ hΓ => hΓ
+theorem InvalidityCubed.cannot_drop_premise : ¬∀ (Γ : Nat → Prop), Γ 0 :=
+fun h => h fun x => False
+@[defeq] theorem InvalidityCubed.proof_irrelevance : ∀ (P : Prop) (p q : P), p = q :=
+fun P p q => rfl
+theorem InvalidityCubed.consumes_proposition : ∀ (P : Prop), P → P :=
+fun P h => h
+theorem InvalidityCubed.padded_truth : True :=
+keep_second padding3 True.intro
+theorem InvalidityCubed.unpadded_truth : True :=
+True.intro
+@[defeq] theorem InvalidityCubed.padded_reflexivity : chosenNumber = chosenNumber :=
+rfl
+theorem InvalidityCubed.alias_identity : Alias :=
+fun h => h
+'InvalidityCubed.true_imp_iff' does not depend on any axioms
+'InvalidityCubed.not_true_imp_false' does not depend on any axioms
+'InvalidityCubed.named_reflexivity' does not depend on any axioms
+'InvalidityCubed.generic_uses_property' does not depend on any axioms
+'InvalidityCubed.cannot_drop_premise' does not depend on any axioms
+'InvalidityCubed.proof_irrelevance' does not depend on any axioms
+'InvalidityCubed.consumes_proposition' does not depend on any axioms
+'InvalidityCubed.padded_truth' does not depend on any axioms
+'InvalidityCubed.unpadded_truth' does not depend on any axioms
+'InvalidityCubed.padded_reflexivity' does not depend on any axioms
+'InvalidityCubed.alias_identity' does not depend on any axioms
+InvalidityCubed.named_reflexivity: type constants = [Eq, Nat, InvalidityCubed.namedNumber]
+InvalidityCubed.named_reflexivity: value constants = [rfl, Nat, InvalidityCubed.namedNumber]
+InvalidityCubed.padded_truth: type constants = [True]
+InvalidityCubed.padded_truth: value constants = [InvalidityCubed.keep_second, InvalidityCubed.padding3, True.intro]
+InvalidityCubed.padded_reflexivity: type constants = [Eq, Nat, InvalidityCubed.chosenNumber]
+InvalidityCubed.padded_reflexivity: value constants = [rfl, Nat, InvalidityCubed.chosenNumber]
+InvalidityCubed.chosenNumber: type constants = [Nat]
+InvalidityCubed.chosenNumber: value constants = [ite,
+ Nat,
+ True,
+ Decidable.isTrue,
+ InvalidityCubed.padding3,
+ OfNat.ofNat,
+ instOfNatNat]
+InvalidityCubed.alias_identity: type constants = [InvalidityCubed.Alias]
+InvalidityCubed.alias_identity: value constants = [False]

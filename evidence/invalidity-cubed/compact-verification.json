@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "repository": "https://github.com/lsernau/grh-lean",
+  "edition": "grh-compact",
+  "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "project_modules_replayed": 794,
+  "theorems_and_axioms": {
+    "riemannHypothesis": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "riemannZeta_eq_zero_re": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LFunction_ne_zero_of_half_lt_re": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LFunction_eq_zero_re": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LFunction_eq_zero_re_of_isPrimitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_unchanged": true,
+  "scope": "Full project build using official cached dependencies, axiom audit, and stock Lean kernel replay of all project modules. No independent external kernel or Comparator run.",
+  "checked_on": "2026-11-27",
+  "timings_seconds": {
+    "build": 2192.0328281080583,
+    "axioms": 4.460063386010006,
+    "replay": 1196.2046995250275
+  },
+  "closed_RH_example_passed": true,
+  "explicit_zeta_statement_example_passed": true,
+  "method": "Build with the pinned official Mathlib cache; stock leanchecker for each of 794 project modules, four concurrent replay processes. No independent external kernel or Comparator run in this local check."
+}
